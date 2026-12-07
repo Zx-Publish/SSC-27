@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf5ff"><title>SSC 2027 | Question Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar glass">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>SSC <b>2027</b><small>STUDENT PORTAL</small></span></a>
+    <div class="live-notice" id="noticeBar"><span class="pulse"></span><span id="noticeText">Welcome to the SSC 2027 portal</span></div>
+    <span class="secure-label">SECURE ACCESS</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> EXAM RESOURCE PORTAL</div>
+      <h1>Prepare with clarity.<br><em>Access with confidence.</em></h1>
+      <p class="sub">A secure portal for authorized SSC 2027 practice and learning resources.</p>
+    </section>
+
+    <section class="panel glass" id="accessPanel">
+      <div class="step-head"><div><span class="step">01</span><h2>Enter access code</h2></div><span class="tiny-status">CODE VERIFICATION</span></div>
+      <label for="accessCode">Your access code</label>
+      <div class="input-row"><input id="accessCode" autocomplete="off" maxlength="20" placeholder="SSC-ABC-213-S"><button class="primary" id="verifyBtn">Verify code <span>→</span></button></div>
+      <p class="hint">Use the code provided by your school or portal administrator.</p>
+      <div class="message" id="accessMessage" role="status"></div>
+    </section>
+
+    <section class="panel glass hidden" id="educationPanel">
+      <div class="step-head"><div><span class="step">02</span><h2>Confirm your education group</h2></div><span class="tiny-status">MATCH REQUIRED</span></div>
+      <p class="hint">Choose the group assigned to your access code. Both selections must match.</p>
+      <div class="group-grid">
+        <label class="group-card"><input type="radio" name="group" value="science"><span class="group-icon">⚗</span><b>Science</b><small>General Education</small></label>
+        <label class="group-card"><input type="radio" name="group" value="business"><span class="group-icon">▤</span><b>Business Studies</b><small>Commerce · General Education</small></label>
+        <label class="group-card"><input type="radio" name="group" value="humanities"><span class="group-icon">✧</span><b>Humanities</b><small>Arts · General Education</small></label>
+        <label class="group-card"><input type="radio" name="group" value="dakhil"><span class="group-icon">۞</span><b>Dakhil</b><small>Madrasah Education</small></label>
+        <label class="group-card"><input type="radio" name="group" value="vocational"><span class="group-icon">⌘</span><b>SSC Vocational</b><small>Technical Education</small></label>
+      </div>
+      <button class="primary full" id="confirmGroupBtn">Confirm education group →</button>
+      <div class="message" id="groupMessage" role="status"></div>
+    </section>
+
+    <section class="panel glass hidden" id="waitingPanel">
+      <div class="waiting-top"><div><span class="step">03</span><h2>Your resource room</h2></div><span class="status-pill" id="releaseStatus">SCHEDULED</span></div>
+      <div class="resource-meta"><span id="chosenGroup">SCIENCE</span><span>SSC 2027</span></div>
+      <div class="countdown-wrap"><small>RESOURCE RELEASES IN</small><div class="countdown" id="countdown">--:--:--</div><p id="releaseTimeLabel">Release time will appear here.</p></div>
+      <div class="resource-box"><div class="pdf-icon">PDF</div><div><b id="resourceTitle">Practice question paper</b><small id="resourceDescription">The administrator has not released this resource yet.</small></div><button class="download-btn" id="downloadBtn" disabled>Available at release</button></div>
+      <p class="hint">Release is checked against secure server time. Keep this page open; it updates automatically.</p>
+      <div class="message" id="waitingMessage" role="status"></div>
+    </section>
+  </main>
+
+  <footer><span>© 2027 SSC Student Portal · Authorized learning resources only</span><button class="bio" id="bioBtn" aria-label="Administrator login">BIO</button></footer>
+
+  <dialog id="adminDialog" class="admin-dialog glass">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div id="loginView">
+      <div class="eyebrow">RESTRICTED AREA</div><h2>Administrator login</h2>
+      <label>Email</label><input id="adminEmail" type="email" placeholder="admin@example.com">
+      <label>Password</label><input id="adminPassword" type="password" placeholder="Password">
+      <button class="primary full" id="adminLoginBtn">Sign in</button><div class="message" id="adminLoginMessage"></div>
+    </div>
+    <div id="dashboardView" class="hidden">
+      <div class="admin-title"><div><div class="eyebrow">CONTROL CENTER</div><h2>Admin dashboard</h2></div><button class="secondary" id="logoutBtn">Sign out</button></div>
+      <div class="admin-grid">
+        <section class="admin-card"><h3>Create access code</h3><label>Education group</label><select id="newCodeGroup"><option value="science">Science</option><option value="business">Business Studies</option><option value="humanities">Humanities</option><option value="dakhil">Dakhil</option><option value="vocational">SSC Vocational</option></select><label>Number of codes (max 100)</label><input id="codeCount" type="number" min="1" max="100" value="1"><button class="primary full" id="generateBtn">Generate codes</button><div id="generatedCodes" class="generated"></div></section>
+        <section class="admin-card"><h3>Schedule group PDF</h3><label>Education group</label><select id="pdfGroup"><option value="science">Science</option><option value="business">Business Studies</option><option value="humanities">Humanities</option><option value="dakhil">Dakhil</option><option value="vocational">SSC Vocational</option></select><label>PDF file</label><input id="pdfFile" type="file" accept="application/pdf"><label>Release date & time</label><input id="releaseAt" type="datetime-local"><label>Display title</label><input id="pdfTitle" value="SSC 2027 practice question paper"><button class="primary full" id="saveScheduleBtn">Upload & schedule</button><div class="message" id="scheduleMessage"></div></section>
+        <section class="admin-card"><h3>Live notice</h3><label>Notice text</label><textarea id="noticeInput" rows="3" placeholder="Write an announcement for all students..."></textarea><button class="primary full" id="publishNoticeBtn">Publish notice</button><div class="message" id="noticeMessage"></div></section>
+      </div>
+      <p class="hint">Only publish materials you are authorized to distribute. Admin actions are protected by Firebase Authentication and server-side role checks.</p>
+    </div>
+  </dialog>
+  <script type="module" src="script.js"></script>
+</body></html>
